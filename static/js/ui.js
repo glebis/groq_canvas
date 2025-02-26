@@ -75,7 +75,7 @@ class UI {
     setupKeyboardShortcuts() {
         document.addEventListener('keydown', (e) => {
             // Ctrl+S for export
-            if (e.ctrlKey && e.key === 's') {
+            if ((e.ctrlKey || e.metaKey) && e.key === 's') {
                 e.preventDefault();
                 canvas.exportMarkdown();
             }
@@ -88,6 +88,12 @@ class UI {
             // Delete key to delete selected nodes
             if (e.key === 'Delete' && canvas.selectedNodes.size > 0) {
                 canvas.deleteSelectedNodes();
+            }
+            
+            // Cmd+Z or Ctrl+Z to undo delete
+            if ((e.ctrlKey || e.metaKey) && e.key === 'z') {
+                e.preventDefault();
+                canvas.undoDelete();
             }
             
             // Ctrl+A to select all nodes
@@ -103,18 +109,6 @@ class UI {
             if (e.ctrlKey && e.key === 'd') {
                 e.preventDefault();
                 canvas.clearSelection();
-            }
-            
-            // Ctrl+Z for undo (placeholder)
-            if (e.ctrlKey && e.key === 'z') {
-                e.preventDefault();
-                // Implement undo functionality
-            }
-            
-            // Ctrl+Y for redo (placeholder)
-            if (e.ctrlKey && e.key === 'y') {
-                e.preventDefault();
-                // Implement redo functionality
             }
             
             // Ctrl+F for search

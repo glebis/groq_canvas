@@ -136,6 +136,28 @@ def delete_node(node_id):
     
     return jsonify({'success': True})
 
+@app.route('/api/nodes/<node_id>', methods=['POST'])
+def restore_node(node_id):
+    """Restore a deleted node (for undo functionality)"""
+    data = request.json
+    
+    # Check if the node exists
+    existing_node = next((node for node in canvas_data['nodes'] if node['id'] == node_id), None)
+    
+    if existing_node:
+        # Node already exists, update it
+        return jsonify({"error": "Node already exists"}), 400
+    
+    # Add the node back to the canvas
+    canvas_data['nodes'].append(data)
+    
+    # Restore connections if they were deleted
+    for connection in data.get('connections', []):
+        if connection not in canvas_data['connections']:
+            canvas_data['connections'].append(connection)
+    
+    return jsonify(data), 201
+
 @app.route('/api/connections', methods=['GET'])
 def get_connections():
     """Get all connections between nodes"""

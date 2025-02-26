@@ -13,6 +13,7 @@ class Canvas {
         this.draggedNode = null;
         this.dragOffset = { x: 0, y: 0 };
         this.splitPoints = [];
+        this.deletedNodes = []; // Track deleted nodes for undo
         
         // Initialize panzoom
         this.panzoom = panzoom(this.canvasElement, {
@@ -399,6 +400,10 @@ class Canvas {
                 if (!response.ok) {
                     throw new Error(`Failed to delete node ${nodeId}`);
                 }
+                
+                // Add deleted node to the deletedNodes array
+                const deletedNode = this.nodes.find(node => node.id === nodeId);
+                this.deletedNodes.push(deletedNode);
             } catch (error) {
                 console.error('Error deleting node:', error);
             }
@@ -406,6 +411,31 @@ class Canvas {
         
         // Reload nodes and connections
         this.loadNodes();
+    }
+    
+    async undoDelete() {
+        if (this.deletedNodes.length === 0) return;
+        
+        const deletedNode = this.deletedNodes.pop();
+        
+        try {
+            const response = await fetch(`/api/nodes/${deletedNode.id}`, {
+                method: 'POST',
+                headers: {
+                    'Content-Type': 'application/json'
+                },
+                body: JSON.stringify(deletedNode)
+            });
+            
+            if (!response.ok) {
+                throw new Error(`Failed to restore node ${deletedNode.id}`);
+            }
+            
+            // Reload nodes and connections
+            this.loadNodes();
+        } catch (error) {
+            console.error('Error restoring node:', error);
+        }
     }
     
     async mergeSelectedNodes() {
