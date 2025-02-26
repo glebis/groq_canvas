@@ -1,0 +1,304 @@
+/* Base Styles */
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+body {
+    font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, Oxygen, Ubuntu, Cantarell, 'Open Sans', 'Helvetica Neue', sans-serif;
+    background-color: #f5f5f7;
+    color: #333;
+    overflow: hidden;
+    height: 100vh;
+}
+
+.app-container {
+    display: flex;
+    flex-direction: column;
+    height: 100vh;
+}
+
+/* Toolbar Styles */
+.toolbar {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    padding: 10px 20px;
+    background-color: #fff;
+    border-bottom: 1px solid #e0e0e0;
+    box-shadow: 0 2px 4px rgba(0, 0, 0, 0.05);
+    z-index: 100;
+}
+
+.tool-group {
+    display: flex;
+    gap: 10px;
+    align-items: center;
+}
+
+.tool-btn {
+    display: flex;
+    align-items: center;
+    gap: 5px;
+    padding: 8px 12px;
+    border: none;
+    border-radius: 6px;
+    background-color: #f5f5f7;
+    color: #333;
+    font-size: 14px;
+    cursor: pointer;
+    transition: all 0.2s ease;
+}
+
+.tool-btn:hover {
+    background-color: #e0e0e0;
+}
+
+.tool-btn.active {
+    background-color: #0071e3;
+    color: white;
+}
+
+.tool-btn svg {
+    width: 18px;
+    height: 18px;
+}
+
+.search-container {
+    display: flex;
+    align-items: center;
+    background-color: #f5f5f7;
+    border-radius: 6px;
+    padding: 0 5px;
+}
+
+#searchInput {
+    border: none;
+    background: transparent;
+    padding: 8px;
+    width: 150px;
+    font-size: 14px;
+    outline: none;
+}
+
+/* Canvas Styles */
+.canvas-container {
+    flex: 1;
+    position: relative;
+    overflow: hidden;
+    background-color: #f5f5f7;
+    background-image: 
+        linear-gradient(rgba(150, 150, 150, 0.1) 1px, transparent 1px),
+        linear-gradient(90deg, rgba(150, 150, 150, 0.1) 1px, transparent 1px);
+    background-size: 20px 20px;
+}
+
+.canvas {
+    width: 100%;
+    height: 100%;
+    position: relative;
+    transform-origin: 0 0;
+}
+
+/* Node Styles */
+.node {
+    position: absolute;
+    background-color: white;
+    border-radius: 8px;
+    box-shadow: 0 4px 6px rgba(0, 0, 0, 0.1);
+    padding: 15px;
+    min-width: 250px;
+    max-width: 500px;
+    cursor: move;
+    user-select: none;
+    transition: box-shadow 0.2s ease;
+    display: flex;
+    flex-direction: column;
+    gap: 10px;
+}
+
+.node:hover {
+    box-shadow: 0 6px 12px rgba(0, 0, 0, 0.15);
+}
+
+.node.selected {
+    box-shadow: 0 0 0 2px #0071e3, 0 6px 12px rgba(0, 0, 0, 0.15);
+}
+
+.node-header {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+}
+
+.node-timestamp {
+    font-size: 12px;
+    color: #aaa;
+}
+
+.node-controls {
+    display: flex;
+    gap: 5px;
+}
+
+.node-control-btn {
+    background: none;
+    border: none;
+    cursor: pointer;
+    padding: 3px;
+    border-radius: 4px;
+    color: #666;
+}
+
+.node-control-btn:hover {
+    background-color: #f0f0f0;
+    color: #333;
+}
+
+.waveform {
+    width: 100%;
+    height: 25px;
+    background-color: #f0f0f0;
+    border-radius: 4px;
+    overflow: hidden;
+}
+
+.transcription {
+    font-size: 14px;
+    line-height: 1.5;
+    color: #333;
+    white-space: pre-wrap;
+    overflow-y: auto;
+    max-height: 200px;
+    padding: 5px;
+    border-radius: 4px;
+    background-color: #f9f9f9;
+}
+
+.transcription.short-text {
+    font-size: 18px;
+    line-height: 1.6;
+}
+
+.transcription.very-short-text {
+    font-size: 22px;
+    line-height: 1.7;
+}
+
+.transcription:focus {
+    outline: 2px solid #0071e3;
+    background-color: #fff;
+}
+
+/* Connection Styles */
+.connection {
+    position: absolute;
+    pointer-events: none;
+    z-index: -1;
+}
+
+.connection path {
+    fill: none;
+    stroke: #999;
+    stroke-width: 2px;
+    stroke-dasharray: 4 4;
+}
+
+/* Recording Overlay Styles */
+.recording-overlay {
+    position: fixed;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 100%;
+    background-color: rgba(0, 0, 0, 0.5);
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+    align-items: center;
+    z-index: 1000;
+}
+
+.recording-overlay.hidden {
+    display: none;
+}
+
+.recording-circle {
+    position: relative;
+    width: 150px;
+    height: 150px;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    margin-bottom: 20px;
+}
+
+.recording-timer {
+    width: 100%;
+    height: 100%;
+    transform: rotate(-90deg);
+}
+
+.recording-timer-bg {
+    fill: none;
+    stroke: rgba(255, 255, 255, 0.2);
+    stroke-width: 5;
+}
+
+.recording-timer-progress {
+    fill: none;
+    stroke: #ff3b30;
+    stroke-width: 5;
+    stroke-linecap: round;
+    transition: stroke-dashoffset 0.1s linear;
+    stroke-dasharray: 283;
+    stroke-dashoffset: 283;
+}
+
+.recording-time {
+    position: absolute;
+    font-size: 24px;
+    color: white;
+    font-weight: bold;
+}
+
+.stop-recording-btn {
+    padding: 10px 20px;
+    background-color: white;
+    color: #ff3b30;
+    border: none;
+    border-radius: 20px;
+    font-size: 16px;
+    font-weight: bold;
+    cursor: pointer;
+    transition: all 0.2s ease;
+}
+
+.stop-recording-btn:hover {
+    background-color: #f0f0f0;
+}
+
+/* Utility Classes */
+.hidden {
+    display: none;
+}
+
+/* Responsive Adjustments */
+@media (max-width: 768px) {
+    .toolbar {
+        flex-direction: column;
+        gap: 10px;
+        padding: 10px;
+    }
+    
+    .tool-group {
+        width: 100%;
+        justify-content: center;
+        flex-wrap: wrap;
+    }
+    
+    .node {
+        min-width: 200px;
+    }
+}
